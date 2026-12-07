@@ -140,22 +140,23 @@ for t in run.tasks:
 # COMMAND ----------
 
 import time
-from databricks.sdk.service import pipelines as pl
 
 PIPELINE_NAME = f"workshop_declarative_{ws.schema}"
 source_file = f"{WS_ROOT}/pipeline/declarative_pipeline.py"
-spec = dict(
-    name=PIPELINE_NAME, catalog=ws.catalog, schema=ws.schema,
-    serverless=True, development=True, continuous=False,
-    libraries=[pl.PipelineLibrary(file=pl.FileLibrary(path=source_file))],
-    configuration={"raw_dir": ws.raw_dir, "workshop_src": f"{ROOT}/src"},
-)
+# The pipeline settings, as the Pipelines REST API expects them. We call the REST API directly
+# (w.api_client.do) so the code works with any version of the Databricks SDK preinstalled on serverless.
+spec = {
+    "name": PIPELINE_NAME, "catalog": ws.catalog, "schema": ws.schema,
+    "serverless": True, "development": True, "continuous": False,
+    "libraries": [{"file": {"path": source_file}}],
+    "configuration": {"raw_dir": ws.raw_dir, "workshop_src": f"{ROOT}/src"},
+}
 found = list(w.pipelines.list_pipelines(filter=f"name LIKE '{PIPELINE_NAME}'"))
 if found:
     pipeline_id = found[0].pipeline_id
-    w.pipelines.update(pipeline_id=pipeline_id, **spec)
+    w.api_client.do("PUT", f"/api/2.0/pipelines/{pipeline_id}", body={"id": pipeline_id, **spec})
 else:
-    pipeline_id = w.pipelines.create(**spec).pipeline_id
+    pipeline_id = w.api_client.do("POST", "/api/2.0/pipelines", body=spec)["pipeline_id"]
 print(f"Pipeline {PIPELINE_NAME}: {w.config.host}/pipelines/{pipeline_id}")
 
 # COMMAND ----------
@@ -173,6 +174,10 @@ while True:
     print(state, "...")
     time.sleep(20)
 print("Pipeline update:", state)
+
+if state != "COMPLETED":
+    raise RuntimeError(f"The pipeline update ended with {state}. Open {w.config.host}/pipelines/{pipeline_id} "
+                       "and read the error in the event log at the bottom of the page.")
 
 # COMMAND ----------
 
