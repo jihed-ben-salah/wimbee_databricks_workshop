@@ -1,0 +1,25 @@
+# Workshop settings: the only file to edit before the workshop.
+# Every notebook, the Job, the declarative pipeline and the agents read their names from here.
+
+[unity_catalog]
+catalog = "wimbee_dbx_workshop"
+shared_schema = "shared"        # raw and docs volumes
+solution_schema = "solution"    # reference results used by the checkpoints
+
+[groups]
+participants = "workshop_participants"
+agents = "workshop_agents"
+
+[models]
+# Pay-per-token Foundation Model API endpoints (check the names on the Serving page)
+chat = "databricks-claude-haiku-4-5"       # must support tool calling
+embedding = "databricks-gte-large-en"
+
+[ai_search]
+endpoint = "workshop_ai_search"
+
+[agents]
+max_steps = 6            # maximum reasoning steps of a specialist agent
+supervisor_max_steps = 5
+max_tokens = 1500
+max_rows = 50            # maximum rows a tool returns to the model

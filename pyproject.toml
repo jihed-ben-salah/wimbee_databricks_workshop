@@ -1,0 +1,20 @@
+[project]
+name = "wimbee-databricks-workshop"
+version = "2.0.0"
+description = "Lab package of the Wimbee Databricks workshop: multi-agent analytics assistant"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["00_setup", "labs", "solutions", "pipeline/p*.py"]   # Databricks notebooks (spark, dbutils, display are injected)
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"pipeline/declarative_pipeline.py" = ["F821"]   # spark is injected by the pipeline runtime
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

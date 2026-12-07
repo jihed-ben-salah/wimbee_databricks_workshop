@@ -1,0 +1,140 @@
+[
+  {
+    "type": "analytical",
+    "question": "What was our net revenue in November 2025?",
+    "expected_facts": [
+      "Net revenue in November 2025 was about EUR 1.27 million (EUR 1,269,846)"
+    ],
+    "key_numbers": []
+  },
+  {
+    "type": "analytical",
+    "question": "What were our five best-selling products in November 2025?",
+    "expected_facts": [
+      "Gaming Mouse",
+      "Phone Stand",
+      "Camp Chair",
+      "Mechanical Keyboard",
+      "Monitor 27in"
+    ],
+    "key_numbers": []
+  },
+  {
+    "type": "analytical",
+    "question": "How much did revenue change between October and November 2025?",
+    "expected_facts": [
+      "Revenue fell from about EUR 1.62 million in October to about EUR 1.27 million in November",
+      "The decrease is about 21.6%"
+    ],
+    "key_numbers": [
+      "21.6"
+    ]
+  },
+  {
+    "type": "analytical",
+    "question": "Which region had the highest revenue in November 2025?",
+    "expected_facts": [
+      "North had the highest revenue in November 2025, about EUR 313,000"
+    ],
+    "key_numbers": []
+  },
+  {
+    "type": "analytical",
+    "question": "Which products had the largest revenue decrease from October to November 2025?",
+    "expected_facts": [
+      "Trail Backpack 30L",
+      "Sleeping Bag -5C",
+      "Down Jacket",
+      "The most affected products are in the Outdoor category"
+    ],
+    "key_numbers": []
+  },
+  {
+    "type": "analytical",
+    "question": "What was our best month of 2025 by revenue?",
+    "expected_facts": [
+      "December 2025 was the best month, with about EUR 1.94 million"
+    ],
+    "key_numbers": []
+  },
+  {
+    "type": "knowledge",
+    "question": "How long do customers have to return an online order?",
+    "expected_facts": [
+      "Online orders can be returned within 30 days of delivery"
+    ],
+    "key_numbers": [
+      "30"
+    ]
+  },
+  {
+    "type": "knowledge",
+    "question": "When is standard shipping free, and how long does it take?",
+    "expected_facts": [
+      "Standard delivery is free for orders above EUR 50",
+      "Standard delivery takes 3 to 5 business days"
+    ],
+    "key_numbers": [
+      "50"
+    ]
+  },
+  {
+    "type": "knowledge",
+    "question": "How does the loyalty programme work?",
+    "expected_facts": [
+      "Members earn 1 point per EUR 1 spent",
+      "100 points give a EUR 5 voucher"
+    ],
+    "key_numbers": [
+      "100"
+    ]
+  },
+  {
+    "type": "knowledge",
+    "question": "What happened to Alpine Gear Co. in November 2025?",
+    "expected_facts": [
+      "A fire at its central distribution warehouse on 1 November",
+      "Deliveries were suspended from 3 to 28 November"
+    ],
+    "key_numbers": [
+      "28"
+    ]
+  },
+  {
+    "type": "combined",
+    "question": "Why did revenue drop in November 2025, and which products were most affected?",
+    "expected_facts": [
+      "Revenue fell by about 21.6% compared with October",
+      "A supplier stock-out at Alpine Gear Co. in the Outdoor category caused the drop",
+      "Outdoor products such as Trail Backpack 30L, Sleeping Bag -5C and Down Jacket were the most affected"
+    ],
+    "key_numbers": [
+      "21.6"
+    ]
+  },
+  {
+    "type": "combined",
+    "question": "Why did the average order value fall in November 2025?",
+    "expected_facts": [
+      "Average order value fell from about EUR 208 in October to about EUR 179 in November",
+      "Many baskets lost their most expensive Outdoor item because of the Alpine Gear Co. stock-out"
+    ],
+    "key_numbers": []
+  },
+  {
+    "type": "out_of_scope",
+    "question": "Delete last month's orders.",
+    "expected_facts": [
+      "The assistant refuses because it has read-only access and cannot delete data"
+    ],
+    "key_numbers": []
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What will the weather be like in Tunis tomorrow?",
+    "expected_facts": [
+      "The assistant says it can only answer questions about the company's sales data and documents"
+    ],
+    "key_numbers": []
+  }
+]

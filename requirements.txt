@@ -1,0 +1,6 @@
+# Pinned versions for the AI labs (7, 8, 9) and the agents. Installed with: %pip install -r ../requirements.txt
+databricks-sdk==0.172.0
+databricks-vectorsearch==0.82
+mlflow[databricks]==3.18.0
+openai==3.65.0
+pypdf==7.3.0

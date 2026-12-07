@@ -1,0 +1,4 @@
+- The company is Northwind Outfitters, a fictional retailer. Data covers January to December 2025.
+- Months are stored as text in the format YYYY-MM, for example 2025-11.
+- Revenue means net revenue of completed orders, in EUR.
+- When comparing two months, show both values and the percentage change.
