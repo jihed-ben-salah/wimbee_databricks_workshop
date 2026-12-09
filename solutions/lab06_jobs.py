@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # Lab 6 - Automate the pipeline: Lakeflow Jobs and Declarative Pipelines
 # MAGIC

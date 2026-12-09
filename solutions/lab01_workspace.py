@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # Lab 1 - Workspace, notebooks and compute
 # MAGIC
@@ -108,7 +112,9 @@ ws.check_lab(1)
 
 # COMMAND ----------
 
-# Ask the Assistant (Ctrl + I / Cmd + I) to write the code for you here
+# DBTITLE 1,Top 5 most expensive products
+# Show the 5 most expensive products with their category
+display(products.select("name", "category", "unit_price").orderBy(products["unit_price"].cast("double").desc()).limit(5))
 
 # COMMAND ----------
 
